@@ -1,0 +1,24 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q neighborweave examples",
+  "workflow_checks": [
+    {
+      "workflow_id": "bridge",
+      "command": "python3 -B -m examples.retired_bridge"
+    },
+    {
+      "workflow_id": "model",
+      "command": "python3 -B -m examples.catalog_consistency model"
+    },
+    {
+      "workflow_id": "corruption",
+      "command": "python3 -B -m examples.catalog_consistency corruption"
+    }
+  ]
+}

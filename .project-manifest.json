@@ -1,0 +1,135 @@
+{
+  "name": "Neighbor Weave",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "topology",
+      "responsibility": "构建多层邻接、评估邻边多样性和串接底层轨道",
+      "paths": [
+        "neighborweave/channels.py",
+        "neighborweave/diversity.py",
+        "neighborweave/draft.py",
+        "neighborweave/heights.py",
+        "neighborweave/insert.py",
+        "neighborweave/layering.py",
+        "neighborweave/ring.py",
+        "neighborweave/settings.py",
+        "neighborweave/vertex.py"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "responsibility": "按硬距离次数预算遍历图并过滤结果",
+      "paths": [
+        "neighborweave/descent.py",
+        "neighborweave/filtering.py",
+        "neighborweave/frontier.py",
+        "neighborweave/hits.py",
+        "neighborweave/item.py",
+        "neighborweave/metric.py",
+        "neighborweave/query.py",
+        "neighborweave/scorebook.py",
+        "neighborweave/search.py"
+      ]
+    },
+    {
+      "id": "reference",
+      "responsibility": "穷举邻居并生成召回和预算诊断",
+      "paths": [
+        "neighborweave/budget_curve.py",
+        "neighborweave/compare.py",
+        "neighborweave/coverage.py",
+        "neighborweave/exact.py",
+        "neighborweave/inspection.py"
+      ]
+    },
+    {
+      "id": "catalog",
+      "responsibility": "原子提交、压实与快照差异",
+      "paths": [
+        "neighborweave/change.py",
+        "neighborweave/change_report.py",
+        "neighborweave/index.py",
+        "neighborweave/rebuild.py",
+        "neighborweave/snapshot.py"
+      ]
+    },
+    {
+      "id": "archive",
+      "responsibility": "快照编码及载入结构验证",
+      "paths": [
+        "neighborweave/__init__.py",
+        "neighborweave/exporting.py",
+        "neighborweave/importing.py",
+        "neighborweave/invariants.py",
+        "neighborweave/persistence.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "bridge",
+      "name": "撤回节点仍可供路径探索",
+      "entry": "Index / search",
+      "module_ids": [
+        "topology",
+        "retrieval",
+        "reference",
+        "catalog",
+        "archive"
+      ],
+      "steps": [
+        "从 Index / search 进入示例场景",
+        "在运行后对照结果与边界：在 11、42、130 次距离预算下过滤召回分别为 0、0.5、1，竞争提交仅一个成功"
+      ],
+      "success": "在 11、42、130 次距离预算下过滤召回分别为 0、0.5、1，竞争提交仅一个成功",
+      "failure": "有限预算允许只返回部分候选",
+      "verification": "python3 -B -m examples.retired_bridge"
+    },
+    {
+      "id": "model",
+      "name": "逐版本核对向量检索",
+      "entry": "Index / exhaustive",
+      "module_ids": [
+        "topology",
+        "retrieval",
+        "reference",
+        "catalog"
+      ],
+      "steps": [
+        "从 Index / exhaustive 进入示例场景",
+        "在运行后对照结果与边界：24 次查询在充分预算时与穷举相同，较小预算的距离调用不超额"
+      ],
+      "success": "24 次查询在充分预算时与穷举相同，较小预算的距离调用不超额",
+      "failure": "读取按指定不可变快照执行",
+      "verification": "python3 -B -m examples.catalog_consistency model"
+    },
+    {
+      "id": "corruption",
+      "name": "快照签名有效时验证图结构",
+      "entry": "load / Index",
+      "module_ids": [
+        "topology",
+        "retrieval",
+        "catalog",
+        "archive"
+      ],
+      "steps": [
+        "从 load / Index 进入示例场景",
+        "在运行后对照结果与边界：摘要有效的非法邻接仍拒绝，原快照身份保持"
+      ],
+      "success": "摘要有效的非法邻接仍拒绝，原快照身份保持",
+      "failure": "格式与拓扑验证通过后才接受快照",
+      "verification": "python3 -B -m examples.catalog_consistency corruption"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "构建多层邻接、评估邻边多样性和串接底层轨道",
+      "按硬距离次数预算遍历图并过滤结果",
+      "穷举邻居并生成召回和预算诊断",
+      "原子提交、压实与快照差异",
+      "快照编码及载入结构验证"
+    ]
+  }
+}
