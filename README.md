@@ -11,13 +11,6 @@ python3 -m compileall -q neighborweave examples
 python3 -B -m examples.retired_bridge
 ```
 
-也可构建容器。构建时会核对 Python 版本并编译源码，容器的默认命令会运行同一个示例。
-
-```sh
-docker build -t neighborweave .
-docker run --rm --network none neighborweave
-```
-
 | 场景 | 命令 | 核对结果 |
 | --- | --- | --- |
 | 撤回节点仍可供路径探索 | `python3 -B -m examples.retired_bridge` | 在 11、42、130 次距离预算下过滤召回分别为 0、0.5、1，竞争提交仅一个成功 |
