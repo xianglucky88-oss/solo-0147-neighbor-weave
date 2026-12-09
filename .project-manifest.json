@@ -29,7 +29,8 @@
         "neighborweave/metric.py",
         "neighborweave/query.py",
         "neighborweave/scorebook.py",
-        "neighborweave/search.py"
+        "neighborweave/search.py",
+        "neighborweave/shard.py"
       ]
     },
     {
@@ -40,7 +41,9 @@
         "neighborweave/compare.py",
         "neighborweave/coverage.py",
         "neighborweave/exact.py",
-        "neighborweave/inspection.py"
+        "neighborweave/inspection.py",
+        "neighborweave/margin.py",
+        "neighborweave/training.py"
       ]
     },
     {
@@ -121,6 +124,22 @@
       "success": "摘要有效的非法邻接仍拒绝，原快照身份保持",
       "failure": "格式与拓扑验证通过后才接受快照",
       "verification": "python3 -B -m examples.catalog_consistency corruption"
+    },
+    {
+      "id": "margin",
+      "name": "分片目录训练间隔损失与距离权重梯度",
+      "entry": "Shard / batch_loss",
+      "module_ids": [
+        "retrieval",
+        "reference"
+      ],
+      "steps": [
+        "从 Shard / batch_loss 进入示例场景",
+        "在运行后对照结果与边界：不同分片布局与送达顺序下整批间隔损失、有效配对和坐标权重梯度都与同版完整目录一致"
+      ],
+      "success": "不同分片布局与送达顺序下整批间隔损失、有效配对和坐标权重梯度都与同版完整目录一致",
+      "failure": "原始目录向量留在所属工作端，训练方只收到排名与所选配对",
+      "verification": "python3 -B -m examples.margin_training"
     }
   ],
   "complexity": {
@@ -129,7 +148,8 @@
       "按硬距离次数预算遍历图并过滤结果",
       "穷举邻居并生成召回和预算诊断",
       "原子提交、压实与快照差异",
-      "快照编码及载入结构验证"
+      "快照编码及载入结构验证",
+      "按分片合并目录全局排名并计算带间隔损失的权重梯度"
     ]
   }
 }

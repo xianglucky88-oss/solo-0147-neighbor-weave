@@ -16,5 +16,6 @@ python3 -B -m examples.retired_bridge
 | 撤回节点仍可供路径探索 | `python3 -B -m examples.retired_bridge` | 在 11、42、130 次距离预算下过滤召回分别为 0、0.5、1，竞争提交仅一个成功 |
 | 逐版本核对向量检索 | `python3 -B -m examples.catalog_consistency model` | 24 次查询在充分预算时与穷举相同，较小预算的距离调用不超额 |
 | 快照签名有效时验证图结构 | `python3 -B -m examples.catalog_consistency corruption` | 摘要有效的非法邻接仍拒绝，原快照身份保持 |
+| 分片目录训练检索距离 | `python3 -B -m examples.margin_training` | 不同分片布局与送达顺序下整批间隔损失、有效配对与权重梯度都与同版完整目录一致 |
 
 [生产模块和维护边界](PROJECT_SPEC.md)
