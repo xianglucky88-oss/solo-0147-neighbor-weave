@@ -121,6 +121,24 @@
       "success": "摘要有效的非法邻接仍拒绝，原快照身份保持",
       "failure": "格式与拓扑验证通过后才接受快照",
       "verification": "python3 -B -m examples.catalog_consistency corruption"
+    },
+    {
+      "id": "takeover",
+      "name": "备用节点分段接管",
+      "entry": "SegmentRestore / Index.restore",
+      "module_ids": [
+        "topology",
+        "retrieval",
+        "catalog",
+        "archive"
+      ],
+      "steps": [
+        "从 SegmentRestore / Index.restore 进入示例场景",
+        "在运行后对照结果与边界：任意字节切片恢复与完整恢复字节一致、近邻结果相同，未收齐或校验失败时旧索引继续服务"
+      ],
+      "success": "任意字节切片恢复与完整恢复一致，原查询预算下近邻结果相同，失败时旧索引身份保持",
+      "failure": "快照未收齐或校验失败时拒绝发布，线上查询继续走旧索引",
+      "verification": "python3 -B -m examples.segmented_takeover"
     }
   ],
   "complexity": {

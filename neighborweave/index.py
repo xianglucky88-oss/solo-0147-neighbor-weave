@@ -30,3 +30,16 @@ class Index:
 
     def compact(self, expected):
         return self._publish(expected, compact(expected))
+
+    def restore(self, expected, projected):
+        """Atomically publish a snapshot decoded from a (possibly segmented) export.
+
+        ``projected`` is a :class:`~neighborweave.snapshot.Snapshot` produced by
+        :func:`neighborweave.persistence.load` or
+        :class:`neighborweave.persistence.SegmentRestore`. All digest and graph
+        validation happens before this call, so a rejected takeover never
+        disturbs the head that keeps serving online queries.
+        """
+        if not isinstance(projected, Snapshot):
+            raise ValueError('restore requires a validated snapshot')
+        return self._publish(expected, projected)
